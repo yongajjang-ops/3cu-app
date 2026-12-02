@@ -170,7 +170,7 @@
         const RAIL_COLOR     = '#3a3d42';
         const FRAME_COLOR    = '#1a1c20';
         const PC_TABLE_WIDTH  = 750;
-        const PC_BALL_RADIUS  = 10;
+        const BALLS_PER_CELL  = 5.78;  // 점선 사각형(한 칸) 한 변에 들어가는 공 개수
         const PC_BORDER_WIDTH = 25;
         const PC_CUSHION_WIDTH = 12;
         const BALL_COLORS = {
@@ -276,9 +276,11 @@
             tableHeight = newHeight;
 
             const scale   = tableWidth / (PC_TABLE_WIDTH / 2);
-            BALL_RADIUS   = PC_BALL_RADIUS   * scale;
             BORDER_WIDTH  = PC_BORDER_WIDTH  * scale;
             CUSHION_WIDTH = PC_CUSHION_WIDTH * scale;
+            // 공 지름 = 점선 사각형 한 변(플레이 영역 짧은 변 / 4) ÷ 5.78
+            const cellSize = (tableWidth - (BORDER_WIDTH + CUSHION_WIDTH) * 2) / 4;
+            BALL_RADIUS   = cellSize / BALLS_PER_CELL / 2;
             canvas.width  = isLandscape() ? tableHeight : tableWidth;
             canvas.height = isLandscape() ? tableWidth  : tableHeight;
             canvasRect = canvas.getBoundingClientRect();
